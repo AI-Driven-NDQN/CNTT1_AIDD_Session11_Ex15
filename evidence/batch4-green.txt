@@ -1,0 +1,34 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (275.1443ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (7.6088ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (24.2583ms)
+✔ hai lịch liền kề đều được nhận (27.5531ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (24.0263ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (12.3256ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (20.2894ms)
+✔ hủy lịch không tồn tại trả 404 (2.8112ms)
+✔ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (321.8461ms)
+✔ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (17.1866ms)
+✔ WL-3: từ chối vào hàng chờ khi phòng đang trống (5.035ms)
+✔ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (20.8384ms)
+✔ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (28.5137ms)
+✔ WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự (32.5218ms)
+✔ WL-7: rời mục hàng chờ không tồn tại trả 404 (2.7523ms)
+✔ WL-8: hủy lịch giữ dòng cancelled và chỉ chuyển lượt FIFO cho người #1 (37.9003ms)
+✔ WL-9: hủy lịch bỏ qua người #1 đã rời hàng chờ và chuyển cho #2 (60.1511ms)
+✔ WL-10: trùng một phần giờ vẫn giữ waiting và không tạo lịch chồng giờ (82.7592ms)
+✔ WL-11: hủy lịch dài cho phép hai người chờ không chồng nhau cùng được đặt (48.5997ms)
+✔ WL-12: hủy chuỗi lặp following chuyển lượt cho từng ngày bị hủy (57.162ms)
+✔ WL-13: không thể rời lượt chờ đã được chuyển sang đặt (35.6238ms)
+✔ WL-14: GET /api/rooms?date=... trả đúng waitingCount chỉ đếm trạng thái waiting (47.8634ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1001.0026

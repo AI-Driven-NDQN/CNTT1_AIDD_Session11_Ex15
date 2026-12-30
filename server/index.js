@@ -177,7 +177,14 @@ createServer(async (request, response) => {
     const slotStmt = db.prepare(
       "SELECT start_time AS startTime, end_time AS endTime FROM bookings WHERE room_id = ? AND date = ? AND status = 'booked' ORDER BY start_time ASC",
     );
-    const enriched = rooms.map((room) => ({...room, bookedSlots: slotStmt.all(room.id, date)}));
+    const waitingCountStmt = db.prepare(
+      "SELECT COUNT(*) AS total FROM waitlist WHERE room_id = ? AND date = ? AND status = 'waiting'",
+    );
+    const enriched = rooms.map((room) => ({
+      ...room,
+      bookedSlots: slotStmt.all(room.id, date),
+      waitingCount: waitingCountStmt.get(room.id, date).total,
+    }));
     return send(response, 200, enriched);
   }
 

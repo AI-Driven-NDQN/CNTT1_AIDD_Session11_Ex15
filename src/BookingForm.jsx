@@ -15,6 +15,8 @@ export default function BookingForm({initialRoomId, initialDate}) {
   const [weeks, setWeeks] = useState(4);
   const [conflictModal, setConflictModal] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [joiningWaitlist, setJoiningWaitlist] = useState(false);
+  const [waitlistOffer, setWaitlistOffer] = useState(null);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
 
@@ -34,6 +36,7 @@ export default function BookingForm({initialRoomId, initialDate}) {
       setRepeatWeekly(false);
       setWeeks(4);
       setConflictModal(null);
+      setWaitlistOffer(null);
       setMessage('');
       setIsError(false);
     }
@@ -41,7 +44,10 @@ export default function BookingForm({initialRoomId, initialDate}) {
 
   const field = (name) => ({
     value: form[name],
-    onChange: (event) => setForm({...form, [name]: event.target.value}),
+    onChange: (event) => {
+      setForm({...form, [name]: event.target.value});
+      setWaitlistOffer(null);
+    },
   });
 
   const validateForm = () => {
@@ -61,6 +67,7 @@ export default function BookingForm({initialRoomId, initialDate}) {
     setSubmitting(true);
     setMessage('');
     setIsError(false);
+    setWaitlistOffer(null);
     try {
       const payload = {
         ...form,
@@ -88,6 +95,16 @@ export default function BookingForm({initialRoomId, initialDate}) {
       if (!response.ok) {
         setIsError(true);
         setMessage(result.error || 'Không thể đặt phòng');
+        if (response.status === 409 && !repeatWeekly) {
+          setWaitlistOffer({
+            roomId: Number(form.roomId),
+            owner: form.owner,
+            title: form.title.trim(),
+            date: form.date,
+            startTime: form.startTime,
+            endTime: form.endTime,
+          });
+        }
         return;
       }
 
@@ -103,6 +120,34 @@ export default function BookingForm({initialRoomId, initialDate}) {
       setMessage('Có lỗi xảy ra khi đặt phòng');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleJoinWaitlist = async () => {
+    if (!waitlistOffer) return;
+    setJoiningWaitlist(true);
+    setMessage('');
+    setIsError(false);
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify(waitlistOffer),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setIsError(true);
+        setMessage(result.error || 'Không thể vào danh sách chờ');
+        return;
+      }
+      setWaitlistOffer(null);
+      setIsError(false);
+      setMessage(`Đã vào danh sách chờ (thứ tự #${result.position})`);
+    } catch {
+      setIsError(true);
+      setMessage('Có lỗi xảy ra khi vào danh sách chờ');
+    } finally {
+      setJoiningWaitlist(false);
     }
   };
 
@@ -139,7 +184,10 @@ export default function BookingForm({initialRoomId, initialDate}) {
           <span>Ngày</span>
           <DateField
             value={form.date}
-            onChange={(nextDate) => setForm({...form, date: nextDate})}
+            onChange={(nextDate) => {
+              setForm({...form, date: nextDate});
+              setWaitlistOffer(null);
+            }}
             className="form-control date-control"
             ariaLabel="Ngày đặt phòng"
           />
@@ -188,6 +236,22 @@ export default function BookingForm({initialRoomId, initialDate}) {
           </button>
         </div>
         {message && <p className={`feedback ${isError ? 'error' : 'success'}`}>{message}</p>}
+        {waitlistOffer && (
+          <div className="waitlist-offer">
+            <p className="waitlist-offer-text">
+              Phòng đã kín vào {formatDateVN(waitlistOffer.date)} ({waitlistOffer.startTime}–{waitlistOffer.endTime}).
+              Bạn có muốn xếp hàng chờ không?
+            </p>
+            <button
+              type="button"
+              className="btn-cancel"
+              disabled={joiningWaitlist}
+              onClick={handleJoinWaitlist}
+            >
+              {joiningWaitlist ? 'Đang xếp hàng...' : 'Vào danh sách chờ'}
+            </button>
+          </div>
+        )}
       </form>
 
       {conflictModal && (

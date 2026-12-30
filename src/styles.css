@@ -255,6 +255,43 @@ body {
   color: #475569;
 }
 
+.status-badge.waiting {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.subsection-title {
+  margin: 28px 0 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.slot-waiting {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.waitlist-offer {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.waitlist-offer-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
 .booking-form {
   max-width: 460px;
   gap: 14px;

@@ -68,6 +68,9 @@ export default function RoomsView({onBookRoom}) {
                       </p>
                     ))
                   )}
+                  {room.waitingCount > 0 && (
+                    <p className="slot-waiting">{room.waitingCount} lượt đang chờ</p>
+                  )}
                 </div>
                 <div className="card-actions">
                   <button
