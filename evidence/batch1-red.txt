@@ -1,0 +1,117 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (274.0041ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (8.3912ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (24.7486ms)
+✔ hai lịch liền kề đều được nhận (26.4262ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (22.2013ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (14.933ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (19.5872ms)
+✔ hủy lịch không tồn tại trả 404 (2.4384ms)
+✖ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (266.8223ms)
+✖ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (15.5342ms)
+✖ WL-3: từ chối vào hàng chờ khi phòng đang trống (8.4279ms)
+✖ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (21.4063ms)
+✖ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (19.8845ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 8
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 587.5546
+
+✖ failing tests:
+
+test at tests\waiting-list.test.js:9:1
+✖ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (266.8223ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:15:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\waiting-list.test.js:39:1
+✖ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (15.5342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:43:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\waiting-list.test.js:56:1
+✖ WL-3: từ chối vào hàng chờ khi phòng đang trống (8.4279ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:60:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\waiting-list.test.js:63:1
+✖ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (21.4063ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:68:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\waiting-list.test.js:76:1
+✖ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (19.8845ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:78:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
