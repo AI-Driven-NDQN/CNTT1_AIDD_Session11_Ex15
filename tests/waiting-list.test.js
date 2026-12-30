@@ -94,3 +94,36 @@ test('WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền 
   assert.equal(namList.body[0].owner, 'Nam');
   assert.equal(namList.body[0].position, 2);
 });
+
+test('WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự', async () => {
+  assert.equal((await app.book({roomId: 1, date: '2099-07-06', owner: 'Hà', title: 'Đầy phòng'})).status, 201);
+  const first = await app.api('/api/waitlist', 'POST', {
+    roomId: 1, owner: 'Nam', title: 'Nam bỏ lượt', date: '2099-07-06', startTime: '09:00', endTime: '10:00',
+  });
+  const second = await app.api('/api/waitlist', 'POST', {
+    roomId: 1, owner: 'Linh', title: 'Linh lên #1', date: '2099-07-06', startTime: '09:00', endTime: '10:00',
+  });
+  assert.equal(first.status, 201);
+  assert.equal(second.status, 201);
+
+  const leaveRes = await app.api(`/api/waitlist/${first.body.id}/leave`, 'PATCH');
+  assert.equal(leaveRes.status, 200);
+  assert.equal(leaveRes.body.status, 'left');
+
+  const list = await app.api('/api/waitlist?roomId=1&date=2099-07-06');
+  assert.equal(list.body.length, 2);
+  const firstAfter = list.body.find((item) => item.id === first.body.id);
+  const secondAfter = list.body.find((item) => item.id === second.body.id);
+  assert.equal(firstAfter.status, 'left');
+  assert.equal(firstAfter.position, null);
+  assert.equal(secondAfter.status, 'waiting');
+  assert.equal(secondAfter.position, 1);
+
+  const leaveAgain = await app.api(`/api/waitlist/${first.body.id}/leave`, 'PATCH');
+  assert.equal(leaveAgain.status, 409);
+});
+
+test('WL-7: rời mục hàng chờ không tồn tại trả 404', async () => {
+  const res = await app.api('/api/waitlist/999999/leave', 'PATCH');
+  assert.equal(res.status, 404);
+});

@@ -1,0 +1,47 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (330.233ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (5.5041ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (17.7097ms)
+✔ hai lịch liền kề đều được nhận (23.0329ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.3372ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (13.454ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (23.6988ms)
+✔ hủy lịch không tồn tại trả 404 (3.0123ms)
+✔ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (286.0935ms)
+✔ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (11.1062ms)
+✔ WL-3: từ chối vào hàng chờ khi phòng đang trống (3.2504ms)
+✔ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (22.4594ms)
+✔ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (37.0341ms)
+✖ WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự (36.6347ms)
+✔ WL-7: rời mục hàng chờ không tồn tại trả 404 (3.4288ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.1543
+
+✖ failing tests:
+
+test at tests\waiting-list.test.js:98:1
+✖ WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự (36.6347ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:110:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
