@@ -315,6 +315,18 @@ createServer(async (request, response) => {
     return send(response, 201, created);
   }
 
+  const leaveWaitlistMatch = url.pathname.match(/^\/api\/waitlist\/(\d+)\/leave$/);
+  if ((request.method === 'PATCH' || request.method === 'POST') && leaveWaitlistMatch) {
+    const waitlistId = Number(leaveWaitlistMatch[1]);
+    const existing = db.prepare('SELECT id, status FROM waitlist WHERE id = ?').get(waitlistId);
+    if (!existing) return send(response, 404, {error: 'Không tìm thấy lượt chờ'});
+    if (existing.status !== 'waiting') {
+      return send(response, 409, {error: 'Chỉ có thể rời hàng chờ khi đang ở trạng thái chờ'});
+    }
+    db.prepare("UPDATE waitlist SET status = 'left' WHERE id = ?").run(waitlistId);
+    return send(response, 200, {ok: true, id: waitlistId, status: 'left'});
+  }
+
   if (url.pathname.startsWith('/api/')) {
     return send(response, 404, {error: 'Không tìm thấy'});
   }
