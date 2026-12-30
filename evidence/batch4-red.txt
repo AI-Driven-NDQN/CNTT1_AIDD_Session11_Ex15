@@ -1,0 +1,54 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (234.0212ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (16.2214ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (18.92ms)
+✔ hai lịch liền kề đều được nhận (24.3539ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (19.2123ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (11.8565ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (22.7986ms)
+✔ hủy lịch không tồn tại trả 404 (4.3639ms)
+✔ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (268.0474ms)
+✔ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (11.8386ms)
+✔ WL-3: từ chối vào hàng chờ khi phòng đang trống (5.7094ms)
+✔ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (23.245ms)
+✔ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (31.0643ms)
+✔ WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự (39.3413ms)
+✔ WL-7: rời mục hàng chờ không tồn tại trả 404 (2.1151ms)
+✔ WL-8: hủy lịch giữ dòng cancelled và chỉ chuyển lượt FIFO cho người #1 (41.6518ms)
+✔ WL-9: hủy lịch bỏ qua người #1 đã rời hàng chờ và chuyển cho #2 (59.7234ms)
+✔ WL-10: trùng một phần giờ vẫn giữ waiting và không tạo lịch chồng giờ (100.3033ms)
+✔ WL-11: hủy lịch dài cho phép hai người chờ không chồng nhau cùng được đặt (57.5839ms)
+✔ WL-12: hủy chuỗi lặp following chuyển lượt cho từng ngày bị hủy (41.8854ms)
+✔ WL-13: không thể rời lượt chờ đã được chuyển sang đặt (35.5542ms)
+✖ WL-14: GET /api/rooms?date=... trả đúng waitingCount chỉ đếm trạng thái waiting (53.5646ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 994.4517
+
+✖ failing tests:
+
+test at tests\waiting-list.test.js:284:1
+✖ WL-14: GET /api/rooms?date=... trả đúng waitingCount chỉ đếm trạng thái waiting (53.5646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:300:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

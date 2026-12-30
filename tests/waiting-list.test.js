@@ -280,3 +280,23 @@ test('WL-13: không thể rời lượt chờ đã được chuyển sang đặt
   const leavePromoted = await app.api(`/api/waitlist/${w1.body.id}/leave`, 'PATCH');
   assert.equal(leavePromoted.status, 409);
 });
+
+test('WL-14: GET /api/rooms?date=... trả đúng waitingCount chỉ đếm trạng thái waiting', async () => {
+  const date = '2099-07-14';
+  assert.equal((await app.book({roomId: 1, date, owner: 'Hà', title: 'Đầy WL-14'})).status, 201);
+  const w1 = await app.api('/api/waitlist', 'POST', {
+    roomId: 1, owner: 'Nam', title: 'Nam chờ WL-14', date, startTime: '09:00', endTime: '10:00',
+  });
+  const w2 = await app.api('/api/waitlist', 'POST', {
+    roomId: 1, owner: 'Linh', title: 'Linh chờ WL-14', date, startTime: '09:00', endTime: '10:00',
+  });
+  assert.equal(w1.status, 201);
+  assert.equal(w2.status, 201);
+  assert.equal((await app.api(`/api/waitlist/${w1.body.id}/leave`, 'PATCH')).status, 200);
+
+  const rooms = (await app.api(`/api/rooms?date=${date}`)).body;
+  const room1 = rooms.find((r) => r.id === 1);
+  const room2 = rooms.find((r) => r.id === 2);
+  assert.equal(room1.waitingCount, 1);
+  assert.equal(room2.waitingCount, 0);
+});
