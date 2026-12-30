@@ -1,0 +1,105 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (317.6514ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (10.8015ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.2842ms)
+✔ hai lịch liền kề đều được nhận (26.959ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.136ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (16.8045ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (26.0152ms)
+✔ hủy lịch không tồn tại trả 404 (2.8624ms)
+✔ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (276.1961ms)
+✔ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (13.0161ms)
+✔ WL-3: từ chối vào hàng chờ khi phòng đang trống (7.0663ms)
+✔ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (39.7653ms)
+✔ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (44.6134ms)
+✔ WL-6: rời hàng chờ chỉ đổi trạng thái sang left, không xóa dòng và dồn thứ tự (49.3972ms)
+✔ WL-7: rời mục hàng chờ không tồn tại trả 404 (2.3209ms)
+✖ WL-8: hủy lịch giữ dòng cancelled và chỉ chuyển lượt FIFO cho người #1 (39.8444ms)
+✖ WL-9: hủy lịch bỏ qua người #1 đã rời hàng chờ và chuyển cho #2 (58.3606ms)
+✖ WL-10: trùng một phần giờ vẫn giữ waiting và không tạo lịch chồng giờ (68.5507ms)
+✖ WL-11: hủy lịch dài cho phép hai người chờ không chồng nhau cùng được đặt (53.3369ms)
+✖ WL-12: hủy chuỗi lặp following chuyển lượt cho từng ngày bị hủy (58.8162ms)
+✖ WL-13: không thể rời lượt chờ đã được chuyển sang đặt (47.7589ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 15
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 952.2695
+
+✖ failing tests:
+
+test at tests\waiting-list.test.js:143:1
+✖ WL-8: hủy lịch giữ dòng cancelled và chỉ chuyển lượt FIFO cho người #1 (39.8444ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:159:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\waiting-list.test.js:180:1
+✖ WL-9: hủy lịch bỏ qua người #1 đã rời hàng chờ và chuyển cho #2 (58.3606ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:195:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\waiting-list.test.js:203:1
+✖ WL-10: trùng một phần giờ vẫn giữ waiting và không tạo lịch chồng giờ (68.5507ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'waiting'
+  - 'promoted'
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:225:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'waiting',
+    expected: 'promoted',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\waiting-list.test.js:228:1
+✖ WL-11: hủy lịch dài cho phép hai người chờ không chồng nhau cùng được đặt (53.3369ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:244:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\waiting-list.test.js:248:1
+✖ WL-12: hủy chuỗi lặp following chuyển lượt cho từng ngày bị hủy (58.8162ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:265:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\waiting-list.test.js:271:1
+✖ WL-13: không thể rời lượt chờ đã được chuyển sang đặt (47.7589ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/PTIT2024B_EXCERCISE_Rikkei/AI-Driven/ss11/ex15/tests/waiting-list.test.js:281:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
