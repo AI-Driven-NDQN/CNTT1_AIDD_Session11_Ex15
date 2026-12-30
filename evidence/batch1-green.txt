@@ -1,0 +1,25 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (854.3241ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (5.6724ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (67.3623ms)
+✔ hai lịch liền kề đều được nhận (137.6761ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (83.9906ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (75.8874ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (167.2771ms)
+✔ hủy lịch không tồn tại trả 404 (5.0716ms)
+✔ WL-1: vào danh sách chờ khi phòng đã kín trả 201 và position FIFO (975.8388ms)
+✔ WL-2: từ chối vào hàng chờ khi đầu vào không hợp lệ (9.9922ms)
+✔ WL-3: từ chối vào hàng chờ khi phòng đang trống (3.9622ms)
+✔ WL-4: chặn cùng một người vào hàng chờ trùng khung giờ đang chờ (122.3856ms)
+✔ WL-5: lọc danh sách chờ theo owner giữ đúng thứ tự và bền vững (239.6532ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1601.6377

@@ -67,6 +67,54 @@ const serveFrontend = (request, response, pathname) => {
   return response.end('Not found');
 };
 
+const isValidIsoDate = (date) => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+
+const getWaitlistRows = ({owner, roomId, date} = {}) => {
+  const waitingIds = db
+    .prepare("SELECT id, room_id AS roomId, date FROM waitlist WHERE status = 'waiting' ORDER BY id ASC")
+    .all();
+  const counters = new Map();
+  const positionById = new Map();
+  for (const row of waitingIds) {
+    const key = `${row.roomId}|${row.date}`;
+    const nextPos = (counters.get(key) || 0) + 1;
+    counters.set(key, nextPos);
+    positionById.set(row.id, nextPos);
+  }
+
+  const conditions = [];
+  const params = [];
+  if (owner) {
+    conditions.push('w.owner = ?');
+    params.push(owner);
+  }
+  if (roomId) {
+    conditions.push('w.room_id = ?');
+    params.push(Number(roomId));
+  }
+  if (date) {
+    conditions.push('w.date = ?');
+    params.push(date);
+  }
+  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+  const rows = db
+    .prepare(`
+      SELECT w.id, w.room_id AS roomId, r.name AS roomName, w.owner, w.title, w.date,
+             w.start_time AS startTime, w.end_time AS endTime, w.status,
+             w.promoted_booking_id AS promotedBookingId, w.created_at AS createdAt
+      FROM waitlist w
+      JOIN rooms r ON r.id = w.room_id
+      ${whereClause}
+      ORDER BY w.date ASC, w.id ASC
+    `)
+    .all(...params);
+
+  return rows.map((row) => ({
+    ...row,
+    position: row.status === 'waiting' ? (positionById.get(row.id) ?? null) : null,
+  }));
+};
+
 createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method === 'GET' && url.pathname === '/api/health') {
@@ -217,6 +265,56 @@ createServer(async (request, response) => {
 
     return send(response, 200, {ok: true, id: bookingId, status: 'cancelled', cancelledIds});
   }
+  if (request.method === 'GET' && url.pathname === '/api/waitlist') {
+    const rows = getWaitlistRows({
+      owner: url.searchParams.get('owner'),
+      roomId: url.searchParams.get('roomId'),
+      date: url.searchParams.get('date'),
+    });
+    return send(response, 200, rows);
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/waitlist') {
+    let raw = '';
+    for await (const chunk of request) raw += chunk;
+    const {roomId, owner, title, date, startTime, endTime} = JSON.parse(raw);
+    const trimmedOwner = typeof owner === 'string' ? owner.trim() : '';
+    const trimmedTitle = typeof title === 'string' ? title.trim() : '';
+    const numericRoomId = Number(roomId);
+
+    if (!numericRoomId || !trimmedOwner || !trimmedTitle || !isValidIsoDate(date) || !startTime || !endTime || endTime <= startTime) {
+      return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+    }
+
+    const room = db.prepare('SELECT id FROM rooms WHERE id = ?').get(numericRoomId);
+    if (!room) return send(response, 404, {error: 'Không tìm thấy phòng họp'});
+
+    const clash = db
+      .prepare("SELECT id FROM bookings WHERE room_id = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?")
+      .get(numericRoomId, date, endTime, startTime);
+    if (!clash) {
+      return send(response, 409, {error: 'Phòng đang trống trong giờ này, hãy đặt trực tiếp'});
+    }
+
+    const duplicate = db
+      .prepare(
+        "SELECT id FROM waitlist WHERE room_id = ? AND owner = ? AND date = ? AND start_time = ? AND end_time = ? AND status = 'waiting'",
+      )
+      .get(numericRoomId, trimmedOwner, date, startTime, endTime);
+    if (duplicate) {
+      return send(response, 409, {error: 'Bạn đã ở trong danh sách chờ cho khung giờ này'});
+    }
+
+    const info = db
+      .prepare(
+        "INSERT INTO waitlist (room_id, owner, title, date, start_time, end_time, status) VALUES (?, ?, ?, ?, ?, ?, 'waiting')",
+      )
+      .run(numericRoomId, trimmedOwner, trimmedTitle, date, startTime, endTime);
+
+    const created = getWaitlistRows({roomId: numericRoomId, date}).find((row) => row.id === Number(info.lastInsertRowid));
+    return send(response, 201, created);
+  }
+
   if (url.pathname.startsWith('/api/')) {
     return send(response, 404, {error: 'Không tìm thấy'});
   }
